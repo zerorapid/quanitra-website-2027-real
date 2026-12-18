@@ -6,6 +6,19 @@ Run `npm ci` then `npm run dev`. Run `npm run lint`, `npm test`, and `npm run bu
 
 Set `SITE_URL` to the public origin and rebuild. Without it the build is a staging preview, sends a noindex tag, and blocks crawlers. A configured build emits per-route HTML, a sitemap, robots.txt, legacy redirects, and 404.html. Serve each route's directory index and use 404.html with an HTTP 404 for unknown URLs. Apply the generated `_redirects` rules on hosts that support that file, or configure the same 301 mappings on the hosting service. Avoid a catch-all rule that serves the homepage HTML for every URL. Each generated HTML page includes its rendered content and React attaches the interactive controls in the browser.
 
+## Adding media
+
+Put photos and videos in `public/media/`, brand files in `public/brand/`, and illustrations or icons in `public/assets/`. If the GitHub web uploader rejects a large batch, use GitHub Desktop or a terminal in your existing repository checkout instead; do not replace or re-clone your project. Stage only the media folder so your code changes stay untouched:
+
+```sh
+git status
+git add public/media
+git commit -m "Add website media"
+git push
+```
+
+GitHub blocks regular Git files larger than 100 MB; use Git LFS for those files.
+
 ## Company inputs to review before launch
 
 | Where to edit | Provide or confirm |
