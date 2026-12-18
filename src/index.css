@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --qt-bg: #060911;
+    --qt-bg-alt: #0b111e;
+    --qt-surface: #101829;
+    --qt-surface-elevated: #172238;
+    --qt-blue: #0b56b8;
+    --qt-blue-hover: #084392;
+    --qt-cyan: #7dd3fc;
+    --qt-cyan-bright: #38bdf8;
+    --qt-white: #f8fafc;
+    --qt-ink: #0f172a;
+    --qt-border-dark: rgba(255, 255, 255, 0.14);
+    --qt-border-light: rgba(15, 23, 42, 0.14);
+  }
+
+  html {
+    background-color: #060911;
+    color: #f8fafc;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: "Lexend", "Inter", sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #0b56b8;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px white;
+  }
+
+  .font-mono-qt {
+    font-family: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .font-script-qt {
+    font-family: "Carattere", cursive;
+  }
+}
+
+@keyframes qt-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qt-float-subtle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.qt-spin-slow {
+  animation: qt-spin-slow 24s linear infinite;
+}
+
+.qt-float-subtle {
+  animation: qt-float-subtle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.services-stack {
+  --service-stack-top: 88px;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .services-stack[data-cards-fit]:not(:has(:focus-visible)) {
+    gap: 0.75rem;
+  }
+
+  .services-stack[data-cards-fit]:not(:has(:focus-visible)) > .services-stack-card {
+    position: sticky;
+    top: var(--service-stack-top);
+    box-shadow: 0 -10px 28px rgb(6 9 17 / 0.13);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-scroll-reveal {
+      animation: home-section-reveal auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .home-scroll-reveal:focus-within {
+      animation: none;
+    }
+
+    @keyframes home-section-reveal {
+      from { opacity: 0.86; translate: 0 24px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+  }
+}
